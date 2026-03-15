@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free US overtime calculator using 2025 FLSA rules. Calculate time and a half, check exempt vs non-exempt status, and estimate weekly, biweekly, or monthly overtime pay instantly.">
+    <meta name="keywords" content="overtime calculator, FLSA, time and a half, overtime pay, exempt vs non-exempt, salary threshold, DOL, overtime threshold, weekly hours">
+    <meta name="author" content="DarnOsint">
+    <title>US Overtime Calculator 2025 | Free FLSA Overtime Pay Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>US Overtime Calculator 2025</h1>
+            <p class="subtitle">Free FLSA-compliant overtime pay estimator</p>
+        </header>
+
+        <main>
+            <form id="overtime-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="pay-type">Pay Type</label>
+                    <select id="pay-type">
+                        <option value="hourly">Hourly</option>
+                        <option value="salary">Salary (Annual)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="hourly-rate-group">
+                    <label for="hourly-rate">Hourly Rate ($)</label>
+                    <input type="number" id="hourly-rate" min="0" step="0.01" placeholder="e.g. 25.00">
+                </div>
+
+                <div class="form-group hidden" id="salary-group">
+                    <label for="annual-salary">Annual Salary ($)</label>
+                    <input type="number" id="annual-salary" min="0" step="0.01" placeholder="e.g. 52000">
+                </div>
+
+                <div class="form-group">
+                    <label for="hours-worked">Hours Worked Per Week</label>
+                    <input type="number" id="hours-worked" min="0" max="168" step="0.5" placeholder="e.g. 45">
+                </div>
+
+                <div class="form-group">
+                    <label for="pay-period">Pay Period</label>
+                    <select id="pay-period">
+                        <option value="weekly">Weekly</option>
+                        <option value="biweekly">Biweekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="ca-rules">
+                        Apply California rules (double time after 12 hrs/day)
+                    </label>
+                </div>
+
+                <div class="form-group hidden" id="daily-hours-group">
+                    <label for="daily-hours">Hours Worked Per Day (for CA double time)</label>
+                    <input type="number" id="daily-hours" min="0" max="24" step="0.5" placeholder="e.g. 10">
+                </div>
+
+                <button type="submit" id="calculate-btn">Calculate Overtime</button>
+            </form>
+
+            <div id="exempt-warning" class="warning hidden">
+                <strong>Note:</strong> Based on the 2025 DOL salary threshold, this salary of <span id="exempt-salary"></span>/year is <span id="exempt-status"></span>.
+                <span id="exempt-detail"></span>
+            </div>
+
+            <section id="results" class="hidden">
+                <h2>Results</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <span class="result-label">Regular Pay</span>
+                        <span class="result-value" id="regular-pay">$0.00</span>
+                        <span class="result-sub" id="regular-hours-display">0 hrs @ $0.00/hr</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-label">Overtime Hours</span>
+                        <span class="result-value" id="overtime-hours">0</span>
+                        <span class="result-sub" id="overtime-breakdown">per week</span>
+                    </div>
+                    <div class="result-card highlight">
+                        <span class="result-label">Overtime Pay</span>
+                        <span class="result-value" id="overtime-pay">$0.00</span>
+                        <span class="result-sub" id="overtime-rate-display">0 hrs @ $0.00/hr (1.5x)</span>
+                    </div>
+                    <div class="result-card highlight-total">
+                        <span class="result-label">Total Gross Pay</span>
+                        <span class="result-value" id="total-pay">$0.00</span>
+                        <span class="result-sub" id="pay-period-display">per week</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-label">Effective Hourly Rate</span>
+                        <span class="result-value" id="effective-rate">$0.00</span>
+                        <span class="result-sub">total pay / total hours</span>
+                    </div>
+                </div>
+
+                <div id="ca-double-time-results" class="hidden">
+                    <h3>California Double Time Breakdown</h3>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <span class="result-label">Double Time Hours/Day</span>
+                            <span class="result-value" id="double-time-hours">0</span>
+                            <span class="result-sub">hours over 12/day at 2x</span>
+                        </div>
+                        <div class="result-card highlight">
+                            <span class="result-label">Double Time Pay</span>
+                            <span class="result-value" id="double-time-pay">$0.00</span>
+                            <span class="result-sub" id="double-time-rate-display">0 hrs @ $0.00/hr (2x)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>This calculator follows <strong>FLSA (Fair Labor Standards Act)</strong> federal overtime rules. Overtime is calculated at <strong>1.5x</strong> the regular rate for hours exceeding <strong>40 per week</strong>. The 2025 salary threshold for exempt status is <strong>$58,656/year ($1,128/week)</strong>.</p>
+            <p class="disclaimer">This tool is for informational purposes only and does not constitute legal or financial advice. Consult a qualified professional for specific situations.</p>
+            <p class="donate">If this tool helped you, consider donating: <strong>BTC:</strong> <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
